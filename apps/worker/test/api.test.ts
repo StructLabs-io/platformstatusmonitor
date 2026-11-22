@@ -42,6 +42,10 @@ describe("worker api", () => {
     await expect(response.json()).resolves.toEqual({
       ok: true,
       service: "platform-status-monitor",
+      version: "0.1.0",
+      buildNumber: 0,
+      sha: "unknown",
+      ts: expect.any(String),
     });
   });
 

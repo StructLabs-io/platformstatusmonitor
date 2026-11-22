@@ -10,6 +10,7 @@ export interface ProviderIngestionStatus {
   providerType: string;
   confidence: ProviderConfidence;
   lastError: string | null;
+  lastOkAt?: string | null;
 }
 
 export interface ProviderResult {

@@ -7,6 +7,9 @@ export interface Env {
   PSM_VERSION?: string;
   PSM_BUILD_NUMBER?: string;
   PSM_GIT_SHA?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
+  TELEGRAM_TOPIC_ID?: string;
 }
 
 export async function getJson<T>(

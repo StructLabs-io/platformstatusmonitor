@@ -60,11 +60,6 @@ interface ActiveEntry {
 
 const ACTIVE_SET_KEY = "tg:active-set";
 
-// ─── TTLs (seconds) ──────────────────────────────────────────────────────────
-
-const TTL_INCIDENT_DEDUP = 30 * 24 * 60 * 60; // 30 days
-const TTL_FEED_ERROR_DEDUP = 24 * 60 * 60; // 1 day
-const TTL_SILENCED_MARKER = 30 * 24 * 60 * 60; // 30 days — dashboard 🔕 badge
 const FEED_ERROR_THRESHOLD_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 interface SilencedMarker {
@@ -145,7 +140,6 @@ export async function notifyTelegram(
         env.PSM_STATE,
         `tg:silenced:${incident.id}:${incident.status}`,
         marker,
-        { expirationTtl: TTL_SILENCED_MARKER },
       );
       continue;
     }
@@ -212,7 +206,7 @@ export async function notifyTelegram(
 
     // 8. Write dedup key only on success; track in active-set.
     if (record.ok) {
-      await putJson(env.PSM_STATE, dedupKey, record, { expirationTtl: TTL_INCIDENT_DEDUP });
+      await putJson(env.PSM_STATE, dedupKey, record);
       activeSet[incident.id] = {
         platform: incident.platform,
         severity: incident.severity,
@@ -285,9 +279,7 @@ export async function notifyTelegram(
     );
 
     if (record.ok) {
-      await putJson(env.PSM_STATE, resolvedDedupKey, record, {
-        expirationTtl: TTL_INCIDENT_DEDUP,
-      });
+      await putJson(env.PSM_STATE, resolvedDedupKey, record);
       resolvedIds.push(incidentId);
     }
 
@@ -360,7 +352,6 @@ export async function notifyTelegram(
         env.PSM_STATE,
         feedErrorKey,
         { sentAt: checkedAt },
-        { expirationTtl: TTL_FEED_ERROR_DEDUP },
       );
     }
 
